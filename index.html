@@ -1,11 +1,374 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Sci-Fi Synth Vision</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sci-Fi Synth Vision — Automated Sci-Fi Video & Metadata Platform</title>
+  <link rel="icon" href="logo.png" type="image/png" />
+  <style>
+    :root {
+      --bg: #090b14;
+      --surface: #121629;
+      --surface-2: #181e38;
+      --text: #eef1ff;
+      --muted: #a6b0d6;
+      --accent: #7c5cff;
+      --accent-2: #00d4ff;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #181c3a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent-2);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 11, 20, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 32px;
+      align-items: center;
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.18);
+      border: 1px solid rgba(124, 92, 255, 0.45);
+      color: #d6ccff;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-logo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .hero-logo-box img {
+      width: 100%;
+      max-width: 220px;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .hero-logo-box span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+
+    section p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      margin-bottom: 0;
+    }
+
+    .legal-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-top: 14px;
+    }
+
+    .legal-box h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
 </head>
 <body>
-    <h1>Sci-Fi Synth Vision</h1>
-    <p>Automated platform for generating short sci-fi video content and metadata optimization.</p>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">
+        <img src="logo.png" alt="Sci-Fi Synth Vision Logo" />
+        <span>Sci-Fi Synth Vision</span>
+      </a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Service</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <div class="hero">
+      <div>
+        <div class="badge">Production Platform</div>
+        <h1>Sci-Fi Synth Vision</h1>
+        <p>
+          Automated platform for generating short sci-fi video content, structuring visual storytelling,
+          and optimizing publishing metadata across supported creator workflows.
+        </p>
+        <p>
+          Built for creators and digital media pipelines seeking consistent visual identity,
+          repeatable production steps, and clear content organization.
+        </p>
+      </div>
+      <div class="hero-logo-box">
+        <img src="logo.png" alt="Sci-Fi Synth Vision Official Icon" />
+        <span>Official Brand Identity</span>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>About the Platform</h2>
+      <p>
+        Sci-Fi Synth Vision provides structured tools to plan, assemble, and prepare short-form
+        science fiction video sequences along with descriptive titles, tags, and release metadata.
+      </p>
+      <p>
+        The platform focuses on creative consistency, streamlined asset management, and clear
+        documentation for connected integrations.
+      </p>
+    </section>
+
+    <section id="features">
+      <h2>Core Capabilities</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Sci-Fi Concept & Scene Planning</h3>
+          <p>
+            Organizes visual prompts, shot sequences, and thematic direction for short sci-fi
+            episodes and visual experiments.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Metadata & Publishing Prep</h3>
+          <p>
+            Generates and formats descriptions, captions, and structured metadata tailored for
+            short-form video distribution.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Brand & Asset Consistency</h3>
+          <p>
+            Keeps visual assets, naming conventions, and release notes aligned across project
+            versions and connected tools.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <h2>How It Works</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Define Concept</h3>
+          <p>Set the visual theme, pacing, and narrative premise for the short sci-fi video.</p>
+        </div>
+        <div class="card">
+          <h3>2. Assemble & Refine</h3>
+          <p>Combine visual assets, review formatting, and prepare accurate publishing metadata.</p>
+        </div>
+        <div class="card">
+          <h3>3. Publish & Track</h3>
+          <p>Export finalized content packages and maintain clear records of each release.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+      <div class="legal-box">
+        <h3>Data Handling & User Privacy</h3>
+        <p>
+          Sci-Fi Synth Vision respects user privacy and processes only the information necessary to
+          operate and improve the platform and its connected features. We do not sell personal
+          data to third parties.
+        </p>
+        <p>
+          Technical logs or configuration details used during service operation are retained solely
+          for reliability, security, and support purposes. If you have questions regarding data
+          handling or removal requests, please reach out via the contact details below.
+        </p>
+      </div>
+    </section>
+
+    <section id="terms">
+      <h2>Terms of Service</h2>
+      <div class="legal-box">
+        <h3>Acceptable Use & Responsibility</h3>
+        <p>
+          By accessing or using Sci-Fi Synth Vision, you agree to use the platform lawfully and in
+          accordance with applicable third-party platform rules and intellectual property standards.
+        </p>
+        <p>
+          Users are responsible for reviewing generated or edited content and metadata prior to
+          publication. The service is provided on an "as is" and "as available" basis without
+          warranties of uninterrupted availability.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact & Official Links</h2>
+      <p>
+        Official Website: <a href="https://scifisynthvision.github.io/">https://scifisynthvision.github.io/</a>
+      </p>
+      <p>
+        Project Repository: <a href="https://github.com/Scifisynthvision/Scifisynthvision.github.io">github.com/Scifisynthvision/Scifisynthvision.github.io</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Sci-Fi Synth Vision. All rights reserved.</span>
+    </div>
+  </footer>
 </body>
 </html>
